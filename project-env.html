@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MIM208 | Environmental Design</title>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&family=Fredoka:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="grid-lines"></div>
+
+    <main class="horizontal-layout">
+        <div class="page-header-pane">
+            <div>
+                <h1>MIM208 | Environmental Design</h1>
+                <p class="project-meta">Human-caused environmental problems in the world have been rapidly increasing since the period when mechanized and mass production and consumer society became widespread, from the end of the two world wars to the present day. Although the entire planet is affected by environmental problems, some countries are more vulnerable environmentally due to their geographical and socio-economic disadvantages.</p>
+            </div>
+            <div class="filter-pane">
+                <button class="filter-clip active" data-filter="all">All Sheets</button>
+                <a onclick="navigateTo('index.html')" class="back-btn-minimal" style="margin-left:20px; margin-top:8px;">Close Pafta</a>
+            </div>
+        </div>
+
+        <div class="horizontal-scroll-container">
+            <div class="gallery-card" data-category="climate">
+                <img src="25-26B_CT_AraTeslim_20241301097_Ece_Nur_ŞENGÜL_1.JPG" alt="South Korea, Page 1">
+                <div class="card-caption">South Korea, Page 1</div>
+            </div>
+            <div class="gallery-card" data-category="site">
+                <img src="25-26B_CT_AraTeslim_20241301097_Ece_Nur_ŞENGÜL_2.JPG" alt="South Korea, Page 2">
+                <div class="card-caption">South Korea, Page 2</div>
+            </div>
+        </div>
+    </main>
+
+    <div id="lightboxModal" class="lightbox-modal">
+        <span class="lightbox-close-hint">*Click anywhere to close*</span>
+        <img id="lightboxImg" class="lightbox-content" src="" alt="Zoomed Blueprint">
+        <div id="lightboxCaption" class="lightbox-caption-text"></div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MIM2064 | Music and Space</title>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&family=Fredoka:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="grid-lines"></div>
+
+    <main class="horizontal-layout">
+        <div class="page-header-pane">
+            <div>
+                <h1>MIM2064 | Music and Space</h1>
+                <p class="project-meta">Theoretical blueprint modeling structural acoustic waveforms and design boundaries.</p>
+            </div>
+            <div class="filter-pane">
+                <button class="filter-clip active" data-filter="all">All Sheets</button>
+               
+                <a onclick="navigateTo('index.html')" class="back-btn-minimal" style="margin-left:20px; margin-top:8px;">Close Pafta</a>
+            </div>
+        </div>
+
+        <div class="horizontal-scroll-container">
+      
+            <div class="gallery-card" data-category="diagram">
+                <img src="20241301097_Ece_Nur_ŞENGÜL.jpeg" alt="Rhythm Grid Translation">
+                <div class="card-caption">Teatro Nacional De Costa Rica</div>
+            </div>
+        </div>
+    </main>
+
+    <div id="lightboxModal" class="lightbox-modal">
+        <span class="lightbox-close-hint">*Click anywhere to close*</span>
+        <img id="lightboxImg" class="lightbox-content" src="" alt="Zoomed Blueprint">
+        <div id="lightboxCaption" class="lightbox-caption-text"></div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>

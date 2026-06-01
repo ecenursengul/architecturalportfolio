@@ -1,0 +1,189 @@
+:root {
+    --bg-light: #faf8f5; 
+    --text-dark: #3a3532; 
+    --primary-sweet: #ff9a9e; 
+    --secondary-sweet: #a1c4fd;
+    --highlight-yellow: #f6d365;
+    --font-heading: 'Fredoka', sans-serif; 
+    --font-body: 'Comfortaa', sans-serif; 
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-light);
+    font-family: var(--font-body);
+    color: var(--text-dark);
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden; 
+}
+
+.grid-lines {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background-image: linear-gradient(rgba(0,0,0,0.02) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(0,0,0,0.02) 1px, transparent 1px);
+    background-size: 50px 50px;
+    pointer-events: none; z-index: 1;
+}
+
+/* --- MAIN MATRIX LAYOUT --- */
+.matrix-container {
+    display: flex;
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+    z-index: 10;
+}
+
+.matrix-block {
+    flex: 1;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 40px;
+    position: relative;
+    transition: flex 0.5s cubic-bezier(0.25, 1, 0.5, 1), background-color 0.3s;
+    overflow: hidden;
+    border-right: 1px dashed rgba(74, 62, 61, 0.1);
+}
+
+.block-about { background-color: rgba(255, 154, 158, 0.04); }
+.block-project { background-color: rgba(161, 196, 253, 0.04); }
+.block-contact { background-color: rgba(246, 211, 101, 0.04); border-right: none; }
+
+.matrix-block.expanded {
+    flex: 2.5;
+    background-color: #ffffff;
+}
+
+.block-header {
+    font-family: var(--font-heading);
+    font-size: 2.4rem;
+    margin-bottom: 20px;
+}
+.block-header span { color: var(--primary-sweet); }
+
+.block-body {
+    max-width: 500px;
+    font-size: 1rem;
+    line-height: 1.7;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.3s, transform 0.3s;
+}
+.matrix-block.expanded .block-body {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.1s;
+}
+
+/* INTERNAL SCROLL PANEL */
+.internal-scroll, .project-scroll-area {
+    max-height: 65vh;
+    overflow-y: auto;
+    padding-right: 10px;
+}
+.internal-scroll::-webkit-scrollbar, .project-scroll-area::-webkit-scrollbar { width: 4px; }
+.internal-scroll::-webkit-scrollbar-thumb, .project-scroll-area::-webkit-scrollbar-thumb { background: var(--secondary-sweet); border-radius: 4px; }
+
+.profile-image-frame {
+    width: 90px; height: 90px;
+    background: linear-gradient(135deg, #fff1eb, #ace0f9);
+    border-radius: 20px; display: flex; align-items: center; justify-content: center;
+    margin-bottom: 20px; border: 2px dashed var(--primary-sweet);
+}
+.about-visual { width: 50px; height: 50px; }
+
+.inner-block-divider { height: 1px; border-top: 1px dashed rgba(0, 0, 0, 0.12); margin: 20px 0; }
+.inner-section-tag { font-family: var(--font-heading); font-size: 0.8rem; font-weight: bold; color: var(--primary-sweet); text-transform: uppercase; display: block; margin-bottom: 10px; }
+.inner-timeline-item, .inner-hobby-item { margin-bottom: 15px; }
+.inner-timeline-item h4, .inner-hobby-item h4 { font-family: var(--font-heading); font-size: 1rem; color: var(--text-dark); }
+.inner-timeline-item p, .inner-hobby-item p { font-size: 0.9rem; opacity: 0.8; }
+.inner-date { font-family: var(--font-heading); font-size: 0.75rem; color: var(--secondary-sweet); font-weight: bold; }
+
+.project-mini-card { padding: 10px 0; }
+.project-tag { font-size: 0.7rem; font-weight: bold; color: var(--primary-sweet); font-family: var(--font-heading); text-transform: uppercase; }
+.project-mini-card h3 { font-family: var(--font-heading); font-size: 1.2rem; margin: 3px 0; }
+.project-divider-line { height: 1px; border-top: 1px dashed rgba(0, 0, 0, 0.1); margin: 10px 0; }
+
+.architectural-spec-sheet { border-top: 2px solid var(--text-dark); border-bottom: 2px solid var(--text-dark); padding: 10px 0; margin: 20px 0; }
+.spec-row { display: flex; justify-content: space-between; font-size: 0.8rem; padding: 6px 0; border-bottom: 1px dashed rgba(0, 0, 0, 0.08); }
+.spec-row:last-child { border-bottom: none; }
+.spec-label { font-weight: bold; opacity: 0.6; }
+.contact-link-spec { color: var(--text-dark); text-decoration: none; font-weight: bold; border-bottom: 1px solid var(--primary-sweet); }
+
+.dimension-line {
+    position: absolute; left: 40px; bottom: 40px; right: 40px;
+    height: 1px; background: rgba(74, 62, 61, 0.1); opacity: 0; transition: opacity 0.2s;
+}
+.dimension-line::before, .dimension-line::after { content: ''; position: absolute; top: -5px; width: 1px; height: 11px; background: #3a3532; }
+.dimension-line::before { left: 0; transform: rotate(45deg); }
+.dimension-line::after { right: 0; transform: rotate(45deg); }
+.matrix-block:hover .dimension-line { opacity: 1; }
+
+.nav-btn { display: inline-block; background: var(--text-dark); color: white; border: none; padding: 8px 20px; border-radius: 4px; font-family: var(--font-heading); font-weight: bold; cursor: pointer; text-decoration: none; font-size: 0.8rem; }
+.nav-btn:hover { background-color: var(--primary-sweet); }
+.nav-btn-secondary { background: transparent; color: var(--text-dark); border: 1px solid var(--text-dark); margin-left: 5px; }
+
+/* --- HORIZONTAL PORTFOLIO PAGES --- */
+.horizontal-layout { display: flex; flex-direction: column; height: 100vh; width: 100vw; padding: 40px 60px; position: relative; z-index: 10; }
+.page-header-pane { margin-bottom: 30px; display: flex; justify-content: space-between; align-items: flex-start; }
+.page-header-pane h1 { font-family: var(--font-heading); font-size: 2rem; }
+.project-meta { font-size: 0.85rem; opacity: 0.7; }
+.filter-pane { display: flex; gap: 8px; }
+.filter-clip { background: transparent; border: 1px solid var(--text-dark); padding: 6px 16px; font-family: var(--font-heading); font-size: 0.8rem; cursor: pointer; border-radius: 4px; }
+.filter-clip.active, .filter-clip:hover { background: var(--text-dark); color: white; }
+
+.horizontal-scroll-container { display: flex; gap: 30px; overflow-x: auto; overflow-y: hidden; height: 100%; padding-bottom: 20px; }
+.horizontal-scroll-container::-webkit-scrollbar { height: 4px; }
+.horizontal-scroll-container::-webkit-scrollbar-thumb { background: var(--primary-sweet); }
+
+.gallery-card { flex: 0 0 380px; background: white; border: 1px solid rgba(0,0,0,0.06); padding: 15px; display: flex; flex-direction: column; border-radius: 8px; cursor: pointer; }
+.gallery-card img { width: 100%; height: 80%; object-fit: contain; background: #fafafa; border-radius: 4px; }
+.card-caption { margin-top: 10px; font-family: var(--font-heading); font-size: 0.9rem; }
+.back-btn-minimal { text-decoration: none; color: var(--text-dark); font-family: var(--font-heading); font-size: 0.85rem; font-weight: bold; border-bottom: 2px solid var(--primary-sweet); cursor: pointer; display: inline-block; margin-left: 15px; }
+
+/* --- LIGHTBOX MODAL --- */
+.lightbox-modal { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background-color: rgba(10, 10, 15, 0.85); backdrop-filter: blur(8px); z-index: 9999; display: flex; flex-direction: column; justify-content: center; align-items: center; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; padding: 40px; }
+.lightbox-modal.show { opacity: 1; pointer-events: auto; }
+.lightbox-content { max-width: 85%; max-height: 75vh; object-fit: contain; border-radius: 12px; box-shadow: 0 30px 60px rgba(0,0,0,0.5); background-color: #ffffff; padding: 10px; transform: scale(0.95); transition: transform 0.3s ease; }
+.lightbox-modal.show .lightbox-content { transform: scale(1); }
+.lightbox-caption-text { margin-top: 20px; font-family: var(--font-heading); font-size: 1.1 }
+
+/* ==========================================
+   ECE'S PERSONAL IMAGE & VIDEO BLUEPRINTS
+   ========================================== */
+
+
+.about-visual-profile {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+    border-radius: 20px; 
+}
+
+
+.architectural-video-wrap {
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    border-radius: 12px;
+    padding: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+    margin-top: 10px;
+}
+
+
+.studio-video {
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+    display: block;
+    outline: none;
+}

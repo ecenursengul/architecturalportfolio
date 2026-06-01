@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kindergarten Project | Horizontal Sheet</title>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&family=Fredoka:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="grid-lines"></div>
+
+    <main class="horizontal-layout">
+        
+        <!-- ÜST SABİT KONTROL PANELİ -->
+        <div class="page-header-pane">
+            <div>
+                <h1>Kindergarten Project</h1>
+                <p class="project-meta">MSGSÜ Studio / Partners: Ece Nur ŞENGÜL & Beril ÜSTÜNEL & Melek Berra AKSU & Elif Nehir ESKALEN</p>
+            </div>
+            
+            <div class="filter-pane">
+                <button class="filter-clip active" data-filter="all">All Sheets</button>
+                <button class="filter-clip" data-filter="cephe">Facades</button>
+                <button class="filter-clip" data-filter="kesit">Sections</button>
+                <button class="filter-clip" data-filter="plan">Plans</button>
+                <a href="#" onclick="navigateTo('index.html')" class="back-btn-minimal" style="margin-left:20px; margin-top:8px;">Close Pafta</a>
+            </div>
+        </div>
+
+        <!-- SONSUZ SAĞA AKAN MATRİS GALERİSİ -->
+        <div class="horizontal-scroll-container">
+            
+            <!-- Cepheler -->
+            <div class="gallery-card" data-category="cephe">
+                <img src="gd.png" alt="Southeastern Front">
+                <div class="card-caption">Southeastern Front</div>
+            </div>
+            <div class="gallery-card" data-category="cephe">
+                <img src="gb.png" alt="Southwestern Front">
+                <div class="card-caption">Southwestern Front</div>
+            </div>
+            <div class="gallery-card" data-category="cephe">
+                <img src="kd.png" alt="Northeastern Front">
+                <div class="card-caption">Northeastern Front</div>
+            </div>
+            <div class="gallery-card" data-category="cephe">
+                <img src="kb.png" alt="Northwest Front">
+                <div class="card-caption">Northwest Front</div>
+            </div>
+
+            <!-- Kesitler -->
+            <div class="gallery-card" data-category="kesit">
+                <img src="aa.png" alt="A-A Section">
+                <div class="card-caption">A-A Section</div>
+            </div>
+            <div class="gallery-card" data-category="kesit">
+                <img src="bb.png" alt="B-B Section">
+                <div class="card-caption">B-B Section</div>
+            </div>
+
+            <!-- Planlar -->
+            <div class="gallery-card" data-category="plan">
+                <img src="çatı.png" alt="Roof Plan">
+                <div class="card-caption">Roof Plan</div>
+            </div>
+            <div class="gallery-card" data-category="plan">
+                <img src="bir.png" alt="1. Kat Planı">
+                <div class="card-caption">First Floor Plan</div>
+            </div>
+            <div class="gallery-card" data-category="plan">
+                <img src="giriş.png" alt="Entrance Floor Plan">
+                <div class="card-caption">Entrance Floor Plan</div>
+            </div>
+            <div class="gallery-card" data-category="plan">
+                <img src="bodrum.png" alt="Basement Floor Plan">
+                <div class="card-caption">Basement Floor Plan</div>
+            </div>
+
+        </div>
+    </main>
+    <div id="lightboxModal" class="lightbox-modal">
+        <span class="lightbox-close-hint">*Click anywhere to close*</span>
+        <img id="lightboxImg" class="lightbox-content" src="" alt="Zoomed Blueprint">
+        <div id="lightboxCaption" class="lightbox-caption-text"></div>
+    </div>
+
+    
+
+    <script src="main.js"></script>
+</body>
+</html>
